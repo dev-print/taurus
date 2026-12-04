@@ -2,7 +2,7 @@
 #import "Core/SGCore.h"
 #import "About.h"
 
-static NSString *const kGitHubURL = @"https://api.github.com/repos/samj-exe/taurus/releases?per_page=20";
+static NSString *const kGitHubURL = @"https://api.github.com/repos/dev-print/taurus/releases?per_page=20";
 NSString *const SGUpdateCheckedNotification = @"spotifyglass.update.checked.notification";
 
 static NSString *const kLatestRelease = @"spotifyglass.update.taurus.latest";
@@ -91,8 +91,8 @@ void SGCheckForUpdate(void) {
         dispatch_async(dispatch_get_main_queue(), ^{
             sg_running = NO;
             if (!release) {
-                SGLog(@"update check failed: HTTP %ld, %@", (long)status,
-                      error.localizedDescription ?: @"no release in the reply");
+                SGLog(@"update check failed: HTTP %ld, %@",
+                      (long)status, error.localizedDescription ?: @"no release in the reply");
             } else {
                 [store setObject:release forKey:kLatestRelease];
                 SGLog(@"update check: the newest is %@, this build is %s", release[@"version"] ?: @"none", SG_VERSION);
